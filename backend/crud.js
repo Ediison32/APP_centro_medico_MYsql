@@ -1,64 +1,63 @@
-// crud.js
-const db = require('./db'); // conexión a MySQL
+// GET - Consultar datos
+app.get('/consultaTabla/:table', (req, res) => {
+    const table = req.params.table;
 
-function getAll(table) {
-    return (req, res) => {
-        const sql = `SELECT * FROM ?? LIMIT 10`;
-        db.query(sql, [table], (err, results) => {
-            if (err) {
-                return res.status(500).json({ error: `Error al obtener datos de ${table}` });
-            }
-            res.json(results);
-        });
-    };
-}
+    if (!allowedTables.includes(table)) {
+        return res.status(400).json({ error: 'Tabla no permitida' });
+    }
 
-function getById(table, idField) {
-    return (req, res) => {
-        const sql = `SELECT * FROM ?? WHERE ?? = ?`;
-        db.query(sql, [table, idField, req.params.id], (err, results) => {
-            if (err) {
-                return res.status(500).json({ error: `Error al obtener registro de ${table}` });
-            }
-            res.json(results[0]);
-        });
-    };
-}
+    const sql = `SELECT * FROM ${table} LIMIT 10`;
+    db.query(sql, (err, response) => {
+        if (err) return res.status(500).json({ error: `Error obteniendo datos de ${table}` });
+        res.json(response);
+    });
+});
 
-function create(table) {
-    return (req, res) => {
-        const sql = `INSERT INTO ?? SET ?`;
-        db.query(sql, [table, req.body], (err, result) => {
-            if (err) {
-                return res.status(500).json({ error: `Error al insertar en ${table}` });
-            }
-            res.json({ id: result.insertId, ...req.body });
-        });
-    };
-}
+// POST - Insertar datos
+app.post('/add/:table', (req, res) => {
+    const table = req.params.table;
+    const data = req.body; // Debe venir como JSON
 
-function update(table, idField) {
-    return (req, res) => {
-        const sql = `UPDATE ?? SET ? WHERE ?? = ?`;
-        db.query(sql, [table, req.body, idField, req.params.id], (err) => {
-            if (err) {
-                return res.status(500).json({ error: `Error al actualizar en ${table}` });
-            }
-            res.json({ id: req.params.id, ...req.body });
-        });
-    };
-}
+    if (!allowedTables.includes(table)) {
+        return res.status(400).json({ error: 'Tabla no permitida' });
+    }
 
-function remove(table, idField) {
-    return (req, res) => {
-        const sql = `DELETE FROM ?? WHERE ?? = ?`;
-        db.query(sql, [table, idField, req.params.id], (err) => {
-            if (err) {
-                return res.status(500).json({ error: `Error al eliminar en ${table}` });
-            }
-            res.json({ message: `${table} eliminado correctamente` });
-        });
-    };
-}
+    const sql = `INSERT INTO ${table} SET ?`;
+    db.query(sql, data, (err, result) => {
+        if (err) return res.status(500).json({ error: `Error insertando en ${table}` });
+        res.json({ message: 'Registro agregado', id: result.insertId });
+    });
+});
 
-module.exports = { getAll, getById, create, update, remove };
+// PUT - Actualizar datos
+app.put('/update/:table/:id', (req, res) => {
+    const table = req.params.table;
+    const id = req.params.id;
+    const data = req.body;
+
+    if (!allowedTables.includes(table)) {
+        return res.status(400).json({ error: 'Tabla no permitida' });
+    }
+
+    const sql = `UPDATE ${table} SET ? WHERE id = ?`;
+    db.query(sql, [data, id], (err, result) => {
+        if (err) return res.status(500).json({ error: `Error actualizando en ${table}` });
+        res.json({ message: 'Registro actualizado' });
+    });
+});
+
+// DELETE - Eliminar datos
+app.delete('/delete/:table/:id', (req, res) => {
+    const table = req.params.table;
+    const id = req.params.id;
+
+    if (!allowedTables.includes(table)) {
+        return res.status(400).json({ error: 'Tabla no permitida' });
+    }
+
+    const sql = `DELETE FROM ${table} WHERE id = ?`;
+    db.query(sql, [id], (err, result) => {
+        if (err) return res.status(500).json({ error: `Error eliminando de ${table}` });
+        res.json({ message: 'Registro eliminado' });
+    });
+});
