@@ -1,0 +1,21 @@
+{
+  "name": "app_centro_medico",
+  "version": "1.0.0",
+  "description": "-Lo primero que se ejecuta para tener todos los paquetes de js es --->  npm init -y\r     -despues instalamos express para el servidor                      ---> npm install express\r     -instalamos una configuracion para usar .env en el proyecto       ---> npm install express mysql2 dotenv\r     en el backen impostante instalar cors para que me deje hacer peticiones --> npm install cors",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "fs": "^0.0.1-security",
+    "mysql2": "^3.14.3"
+  }
+}

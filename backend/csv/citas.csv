@@ -1,0 +1,6 @@
+id_citas,id_centro,id_medico,id_paciente,fecha_cita,tratamiento
+1,1,1,1,2025-08-15,Consulta general
+2,2,2,2,2025-08-16,Chequeo médico
+3,3,3,3,2025-08-17,Terapia física
+4,1,2,4,2025-08-18,Vacunación
+5,2,1,5,2025-08-19,Control de presión
